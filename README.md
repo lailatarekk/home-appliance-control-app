@@ -26,3 +26,9 @@ Android app built in Kotlin with Android Studio to control and monitor a Tiva C 
 2. Pair **HC-05** in your phone's Bluetooth settings (usually PIN `1234` or `0000`).
 3. Enable **USB Debugging** on the phone, connect via USB, select it in Android Studio, and click **Run (`▶`)**.
 4. Tap **Connect HC-05**, allow Bluetooth permissions, and test commands and telemetry.
+
+## Project Files & Setup Notes
+- `app/src/main/res/layout/activity_main.xml`: UI controls for Lamp (`R1`), Plug (`R2`), Status, Door (`R3`), Room Temperature (`R4`), Temperature Limit & Alert (`R5`), Door Log (`R6`), and Serial Log.
+- `app/src/main/java/com/example/tivahc05controller/MainActivity.kt`: Button command triggers, Bluetooth permission handling, and `DOOR:` / `TEMP:` / `ALARM:` telemetry parser.
+- `app/src/main/java/com/example/tivahc05controller/Hc05Manager.kt`: Bluetooth SPP connection, line-based read/write threads, and socket lifecycle management.
+- `.gitignore`: Ignores generated build/cache files (`build/`, `.gradle/`, `local.properties`, etc.).
