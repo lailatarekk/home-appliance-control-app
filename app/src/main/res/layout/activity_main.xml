@@ -74,16 +74,16 @@
                 android:id="@+id/btnLampOn"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginEnd="6dp"
+                android:layout_weight="1"
                 android:text="Lamp On" />
 
             <Button
                 android:id="@+id/btnLampOff"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="6dp"
+                android:layout_weight="1"
                 android:text="Lamp Off" />
         </LinearLayout>
 
@@ -105,16 +105,16 @@
                 android:id="@+id/btnPlugOn"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginEnd="6dp"
+                android:layout_weight="1"
                 android:text="Plug On" />
 
             <Button
                 android:id="@+id/btnPlugOff"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
                 android:layout_marginStart="6dp"
+                android:layout_weight="1"
                 android:text="Plug Off" />
         </LinearLayout>
 
@@ -255,10 +255,10 @@
             android:layout_width="match_parent"
             android:layout_height="160dp"
             android:background="#121212"
-            android:textColor="#4CAF50"
             android:fontFamily="monospace"
-            android:textSize="12sp"
-            android:padding="8dp" />
+            android:padding="8dp"
+            android:textColor="#4CAF50"
+            android:textSize="12sp" />
 
     </LinearLayout>
 </ScrollView>

@@ -83,13 +83,13 @@ class MainActivity : AppCompatActivity() {
             hc05Manager.disconnect()
         }
 
-        // R1: Lamp buttons
-        findViewById<Button>(R.id.btnLampOn).setOnClickListener { sendCommand("LAMP:1") }
-        findViewById<Button>(R.id.btnLampOff).setOnClickListener { sendCommand("LAMP:0") }
+        // R1: Lamp buttons (active-low relay: 0 = ON, 1 = OFF)
+        findViewById<Button>(R.id.btnLampOn).setOnClickListener { sendCommand("LAMP:0") }
+        findViewById<Button>(R.id.btnLampOff).setOnClickListener { sendCommand("LAMP1") }
 
         // R2: Plug buttons
-        findViewById<Button>(R.id.btnPlugOn).setOnClickListener { sendCommand("PLUG:1") }
-        findViewById<Button>(R.id.btnPlugOff).setOnClickListener { sendCommand("PLUG:0") }
+        findViewById<Button>(R.id.btnPlugOn).setOnClickListener { sendCommand("PLUG:0") }
+        findViewById<Button>(R.id.btnPlugOff).setOnClickListener { sendCommand("PLUG:1") }
 
         // Status request button
         findViewById<Button>(R.id.btnStatus).setOnClickListener { sendCommand("STATUS") }
