@@ -18,6 +18,7 @@ class Hc05Manager (
 
     private var socket: BluetoothSocket? = null
     private var outputStream: OutputStream? = null
+    private val writeLock = Any()
     private var readThread: Thread? = null
 
     @Volatile
@@ -83,20 +84,25 @@ class Hc05Manager (
         }.apply { start() }
     }
 
-    fun sendLine(command: String) {
-        if (!isConnected || outputStream == null) {
+    fun sendLine(command: String): Boolean {
+        val stream = outputStream
+        if (!isConnected || stream == null) {
             onStatusChanged("Not connected — cannot send: $command")
-            return
+            return false
         }
         Thread {
-            try {
-                val payload = if (command.endsWith("\n")) command else "$command\n"
-                outputStream?.write(payload.toByteArray(Charsets.UTF_8))
-                outputStream?.flush()
-            } catch (e: IOException) {
-                onStatusChanged("Send error: ${e.message}")
+            synchronized(writeLock) {
+                try {
+                    val payload = if (command.endsWith("\n")) command else "$command\n"
+                    stream.write(payload.toByteArray(Charsets.UTF_8))
+                    stream.flush()
+                } catch (e: IOException) {
+                    isConnected = false
+                    onStatusChanged("Send error: ${e.message}")
+                }
             }
         }.start()
+        return true
     }
 
     fun disconnect() {

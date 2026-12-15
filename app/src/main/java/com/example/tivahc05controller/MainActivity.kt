@@ -146,6 +146,14 @@ class MainActivity : AppCompatActivity() {
             sendCommand(if (isChecked) "PLUG:0" else "PLUG:1")
         }
 
+        // Optional: Tap anywhere on Lamp or Plug card to toggle its switch
+        findViewById<View>(R.id.cardLamp).setOnClickListener {
+            switchLamp.toggle()
+        }
+        findViewById<View>(R.id.cardPlug).setOnClickListener {
+            switchPlug.toggle()
+        }
+
         // R3 / R4: Refresh Live Status
         findViewById<MaterialButton>(R.id.btnRefreshStatus).setOnClickListener {
             sendCommand("STATUS")
@@ -316,8 +324,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun sendCommand(cmd: String) {
-        hc05Manager.sendLine(cmd)
-        appendSerial("TX -> $cmd")
+        val sent = hc05Manager.sendLine(cmd)
+        if (sent) {
+            appendSerial("TX -> $cmd")
+        }
     }
 
     private fun handleIncomingMessage(msg: String) {

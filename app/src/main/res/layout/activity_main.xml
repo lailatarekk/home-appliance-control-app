@@ -127,12 +127,14 @@
 
         <!-- Lamp (R1) & Plug (R2) Side-by-Side Row -->
         <LinearLayout
+
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
             android:orientation="horizontal">
 
             <LinearLayout
+                android:id="@+id/cardLamp"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="6dp"
@@ -191,6 +193,7 @@
             </LinearLayout>
 
             <LinearLayout
+                android:id="@+id/cardPlug"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
