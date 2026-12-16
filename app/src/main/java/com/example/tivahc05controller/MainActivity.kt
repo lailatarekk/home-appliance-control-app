@@ -57,7 +57,11 @@ class MainActivity : AppCompatActivity() {
         if (grants.values.all { it }) {
             hc05Manager.connectToPairedHc05(bluetoothAdapter)
         } else {
-            Toast.makeText(this, "Bluetooth permission is required to connect to HC-05", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Bluetooth permission is required to connect to HC-05",
+                Toast.LENGTH_SHORT
+            ).show()
         }
     }
 
@@ -117,9 +121,11 @@ class MainActivity : AppCompatActivity() {
                         status.startsWith("Connected", ignoreCase = true) -> {
                             tvConnectionStatus.text = "● Connected"
                         }
+
                         status.startsWith("Connecting", ignoreCase = true) -> {
                             tvConnectionStatus.text = "● Connecting"
                         }
+
                         status.startsWith("Disconnected", ignoreCase = true) ||
                                 status.contains("not found", ignoreCase = true) ||
                                 status.contains("failed", ignoreCase = true) -> {
@@ -249,14 +255,17 @@ class MainActivity : AppCompatActivity() {
                     tvRoomTemp.text = String.format(Locale.US, "%.1f °C", tempC)
                 }
             }
+
             upper.startsWith("DOOR:") -> {
                 recordDoorEvent(msg.substringAfter(":").trim())
             }
+
             upper.startsWith("ALARM:") -> {
                 val active = msg.substringAfter(":").trim() == "1" ||
                         msg.substringAfter(":").trim().equals("ON", ignoreCase = true)
                 tvAlarmBanner.visibility = if (active) View.VISIBLE else View.GONE
             }
+
             upper.contains("TEMP=") || upper.contains("DOOR=") -> {
                 msg.split(",", ";", " ").forEach { part ->
                     val token = part.trim()
