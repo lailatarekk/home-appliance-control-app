@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="bg_screen">#161024</color>
-    <color name="bg_card">#211836</color>
-    <color name="bg_sub_surface">#2C2147</color>
-    <color name="bg_terminal">#0C0814</color>
+    <color name="bg_screen">#F4F2FA</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_sub_surface">#EAE6F5</color>
+    <color name="bg_terminal">#141021</color>
 
-    <color name="text_primary">#F8FAFC</color>
-    <color name="text_secondary">#B8B0CC</color>
+    <color name="text_primary">#171226</color>
+    <color name="text_secondary">#5A5270</color>
     <color name="text_terminal_green">#4ADE80</color>
     <color name="text_terminal_amber">#FBBF24</color>
 
-    <color name="accent_blue">#7C5CFF</color>
-    <color name="accent_blue_soft">#322654</color>
-    <color name="accent_amber_soft">#3D2E14</color>
-    <color name="accent_amber">#FBBF24</color>
+    <color name="accent_blue">#674AE8</color>
+    <color name="accent_blue_soft">#E5DFFF</color>
+    <color name="accent_amber_soft">#FEF3C7</color>
+    <color name="accent_amber">#D97706</color>
 
-    <color name="status_connected_bg">#143824</color>
-    <color name="status_connected_text">#4ADE80</color>
-    <color name="status_disconnected_bg">#3E1922</color>
-    <color name="status_disconnected_text">#FCA5A5</color>
+    <color name="status_connected_bg">#DCFCE7</color>
+    <color name="status_connected_text">#15803D</color>
+    <color name="status_disconnected_bg">#FEE2E2</color>
+    <color name="status_disconnected_text">#B91C1C</color>
 
-    <color name="switch_green">#22C55E</color>
-    <color name="switch_gray">#4B4363</color>
-    <color name="stroke_subtle">#352854</color>
+    <color name="switch_green">#16A34A</color>
+    <color name="switch_gray">#9CA3AF</color>
+    <color name="stroke_subtle">#DDD6FE</color>
 </resources>
